@@ -90,7 +90,12 @@ function App() {
         },
       }}
     >
-      <Flex vertical justify="center" align="center">
+      <Flex
+        vertical
+        justify="center"
+        align="center"
+        style={{ overflow: "hidden" }}
+      >
         <Flex vertical justify="center" align="center">
           <Flex align="center" gap={8}>
             <Image
@@ -142,15 +147,16 @@ function App() {
           {loading && <Spin indicator={<LoadingOutlined spin />} />}
           {!loading && movieSuggestions && movieSuggestions.length > 0 && (
             <Flex vertical gap={8}>
-              {movieSuggestions.map((movie) => (
+              {movieSuggestions.map((movie, id) => (
                 <Flex
                   style={{
                     backgroundColor: "white",
                     padding: "16px",
                     color: "black",
                   }}
+                  key={id}
                 >
-                  <Flex vertical>
+                  <Flex vertical gap={8}>
                     <Flex gap={8}>
                       <Image
                         src={movie.Poster}
@@ -185,9 +191,7 @@ function App() {
                     </Flex>
                     <Flex>{movie.Plot}</Flex>
                     <Flex>
-                      <i>
-                        {`Directed by ${movie.Director}. Starring ${movie.Actors}`}
-                      </i>
+                      {`Directed by ${movie.Director}. Starring ${movie.Actors}`}
                     </Flex>
                   </Flex>
                 </Flex>
