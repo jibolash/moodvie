@@ -71,6 +71,16 @@ function App() {
     onClickSuggestMovies(mood);
   }
 
+  function formatRuntime(runtime: string) {
+    const runtimeInMinutes = parseInt(runtime);
+    if (runtimeInMinutes > 60) {
+      const hours = Math.floor(runtimeInMinutes / 60);
+      const minutes = runtimeInMinutes % 60;
+      return `${hours}h ${minutes}m`;
+    }
+    return `${runtimeInMinutes}m`;
+  }
+
   return (
     <ConfigProvider
       theme={{
@@ -184,7 +194,9 @@ function App() {
                         </Flex>
                         <Flex>
                           <strong>
-                            {`${movie.Rated} • ${movie.Runtime} • ${movie.Genre}`}
+                            {`${movie.Rated} • ${formatRuntime(
+                              movie.Runtime
+                            )} • ${movie.Genre}`}
                           </strong>
                         </Flex>
                       </Flex>
