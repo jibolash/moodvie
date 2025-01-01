@@ -89,13 +89,13 @@ function App() {
         },
         components: {
           Button: {
-            borderRadiusLG: 0,
-            borderRadius: 0,
+            borderRadiusLG: 20,
+            borderRadius: 20,
           },
           Input: {
-            borderRadius: 0,
-            borderRadiusLG: 0,
-            borderRadiusSM: 0,
+            borderRadius: 20,
+            borderRadiusLG: 20,
+            borderRadiusSM: 20,
           },
         },
       }}
@@ -163,6 +163,7 @@ function App() {
                     backgroundColor: "white",
                     padding: "16px",
                     color: "black",
+                    borderRadius: "20px",
                   }}
                   key={id}
                 >
@@ -176,6 +177,7 @@ function App() {
                           width: "145px",
                           userSelect: "none",
                           pointerEvents: "none",
+                          borderRadius: "20px",
                         }}
                         preview={false}
                       />
