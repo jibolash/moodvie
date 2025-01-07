@@ -85,7 +85,7 @@ function App() {
     <ConfigProvider
       theme={{
         token: {
-          colorPrimary: "#604CE2",
+          colorPrimary: "#550000",
         },
         components: {
           Button: {
@@ -127,7 +127,7 @@ function App() {
           What are you in the mood for?
         </Flex>
         <Search
-          placeholder="E.g Man goes on revenge mission after his dog is killed or Idris Elba Movies"
+          placeholder="Man goes on revenge mission after his dog is killed or Idris Elba Movies"
           // enterButton="Suggest Movies"
           size="large"
           loading={loading}
@@ -154,7 +154,15 @@ function App() {
           align="center"
           style={{ marginTop: "16px" }}
         >
-          {loading && <Spin indicator={<LoadingOutlined spin />} />}
+          {loading && (
+            <>
+              <Spin
+                indicator={<LoadingOutlined spin />}
+                style={{ color: "white" }}
+              />
+              <Flex>Getting Recommendations...</Flex>
+            </>
+          )}
           {!loading && movieSuggestions && movieSuggestions.length > 0 && (
             <Flex vertical gap={8}>
               {movieSuggestions.map((movie, id) => (
@@ -175,8 +183,8 @@ function App() {
                         style={{
                           height: "220px",
                           width: "145px",
-                          userSelect: "none",
-                          pointerEvents: "none",
+                          // userSelect: "none",
+                          // pointerEvents: "none",
                           borderRadius: "20px",
                         }}
                         preview={false}
@@ -190,7 +198,7 @@ function App() {
                             href={`https://www.imdb.com/title/${movie.imdbID}`}
                           >
                             <strong style={{ fontSize: "1.5rem" }}>
-                              {`${movie.Title} (${movie.Year})`}
+                              {`${movie.Title}`}
                             </strong>
                           </a>
                         </Flex>
@@ -198,7 +206,7 @@ function App() {
                           <strong>
                             {`${movie.Rated} • ${formatRuntime(
                               movie.Runtime
-                            )} • ${movie.Genre}`}
+                            )} • ${movie.Genre} • ${movie.Year}`}
                           </strong>
                         </Flex>
                       </Flex>
