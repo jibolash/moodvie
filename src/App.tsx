@@ -206,7 +206,7 @@ function App() {
                           <strong>
                             {`${movie.Rated} • ${formatRuntime(
                               movie.Runtime
-                            )} • ${movie.Genre} • ${movie.Year}`}
+                            )} • ${movie.Year}`}
                           </strong>
                         </Flex>
                       </Flex>
