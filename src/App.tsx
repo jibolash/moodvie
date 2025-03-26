@@ -203,10 +203,11 @@ function App() {
                           </a>
                         </Flex>
                         <Flex>
+                          <strong>{`${movie.Year}`}</strong>
+                        </Flex>
+                        <Flex>
                           <strong>
-                            {`${movie.Rated} • ${formatRuntime(
-                              movie.Runtime
-                            )} • ${movie.Year}`}
+                            {`${movie.Rated} • ${formatRuntime(movie.Runtime)}`}
                           </strong>
                         </Flex>
                       </Flex>
