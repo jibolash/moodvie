@@ -25,17 +25,19 @@ function App() {
   const [value, setValue] = useState("");
   const [loading, setLoading] = useState(false);
   const [movieSuggestions, setMovieSuggestions] = useState<any[]>([]);
-  const scrollingButtons = useRef<any>(null);
+  const scrollingButtonsHorizontal = useRef<any>(null);
 
   useEffect(() => {
-    const buttons: any[] = Array.from(scrollingButtons.current?.children);
+    const buttons: any[] = Array.from(
+      scrollingButtonsHorizontal.current?.children
+    );
     buttons.forEach((button) => {
-      scrollingButtons.current.appendChild(button);
+      scrollingButtonsHorizontal.current.appendChild(button);
     });
 
     const buttonWidth = buttons[0]?.offsetWidth; // Include margin
     const totalWidth = buttonWidth * sampleData.length;
-    scrollingButtons.current.style.width = `${totalWidth}px`;
+    scrollingButtonsHorizontal.current.style.width = `${totalWidth}px`;
   });
 
   const onClickSuggestMovies = async (searchText: string) => {
@@ -138,8 +140,8 @@ function App() {
         />
         <Flex
           gap={4}
-          className="scrollingButtons"
-          ref={scrollingButtons}
+          className="scrollingButtonsHorizontal"
+          ref={scrollingButtonsHorizontal}
           style={{ marginTop: "16px" }}
         >
           {sampleData.map((mood, id) => (
