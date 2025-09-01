@@ -13,6 +13,7 @@ import {
 import { LoadingOutlined } from "@ant-design/icons";
 import imgUrl from "./assets/camera.png";
 import { sampleData } from "./sampleData";
+import { isMobile } from "react-device-detect";
 
 export type UserTextInput = {
   textInput: string;
@@ -26,18 +27,32 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [movieSuggestions, setMovieSuggestions] = useState<any[]>([]);
   const scrollingButtonsHorizontal = useRef<any>(null);
+  const scrollingButtonsVertical = useRef<any>(null);
 
   useEffect(() => {
-    const buttons: any[] = Array.from(
-      scrollingButtonsHorizontal.current?.children
-    );
-    buttons.forEach((button) => {
-      scrollingButtonsHorizontal.current.appendChild(button);
-    });
+    if (!isMobile) {
+      const buttons: any[] = Array.from(
+        scrollingButtonsHorizontal.current?.children
+      );
+      buttons.forEach((button) => {
+        scrollingButtonsHorizontal.current.appendChild(button);
+      });
 
-    const buttonWidth = buttons[0]?.offsetWidth; // Include margin
-    const totalWidth = buttonWidth * sampleData.length;
-    scrollingButtonsHorizontal.current.style.width = `${totalWidth}px`;
+      const buttonWidth = buttons[0]?.offsetWidth; // Include margin
+      const totalWidth = buttonWidth * sampleData.length;
+      scrollingButtonsHorizontal.current.style.width = `${totalWidth}px`;
+    }
+  });
+
+  useEffect(() => {
+    if (isMobile) {
+      const buttons: any[] = Array.from(
+        scrollingButtonsVertical.current?.children
+      );
+      buttons.forEach((button) => {
+        scrollingButtonsVertical.current.appendChild(button);
+      });
+    }
   });
 
   const onClickSuggestMovies = async (searchText: string) => {
@@ -138,18 +153,47 @@ function App() {
           onChange={(e) => setValue(e.target.value)}
           allowClear
         />
-        <Flex
-          gap={4}
-          className="scrollingButtonsHorizontal"
-          ref={scrollingButtonsHorizontal}
-          style={{ marginTop: "16px" }}
-        >
-          {sampleData.map((mood, id) => (
-            <Button onClick={() => onClickScrollingButton(mood)} key={id}>
-              {mood}
-            </Button>
-          ))}
-        </Flex>
+        <Flex style={{ marginTop: "12px" }}>Try one of these</Flex>
+        {!isMobile && (
+          <Flex
+            gap={4}
+            className="scrollingButtonsHorizontal"
+            ref={scrollingButtonsHorizontal}
+            style={{ marginTop: "16px" }}
+          >
+            {sampleData.map((mood, id) => (
+              <Button onClick={() => onClickScrollingButton(mood)} key={id}>
+                {mood}
+              </Button>
+            ))}
+          </Flex>
+        )}
+        {isMobile && (
+          <div
+            style={{
+              marginTop: "12px",
+              height: "60px", // ► adjust to how many buttons tall you want the “window” to be
+              overflow: "hidden",
+            }}
+          >
+            <Flex
+              gap={4}
+              vertical // ► ensures flex-direction: column
+              className="scrollingButtonsVertical"
+              ref={scrollingButtonsVertical}
+            >
+              {sampleData.map((mood, id) => (
+                <Button
+                  key={id}
+                  onClick={() => onClickScrollingButton(mood)}
+                  style={{ padding: "2px" }}
+                >
+                  {mood}
+                </Button>
+              ))}
+            </Flex>
+          </div>
+        )}
         <Flex
           vertical
           justify="center"

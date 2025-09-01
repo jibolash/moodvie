@@ -89,3 +89,17 @@
     transform: translateX(-4000px);
   }
 }
+
+.scrollingButtonsVertical {
+  animation: verticalScroll 95s linear infinite alternate;
+  overflow: hidden;
+}
+
+@keyframes verticalScroll {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-3000px);
+  }
+}

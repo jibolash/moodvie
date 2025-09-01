@@ -1,6 +1,6 @@
 function createRequest(path: string, init: RequestInit): Request {
-  const origin = "http://localhost:8000/";
-  // const origin = "https://moodvie-api.fly.dev/";
+  const origin = `${import.meta.env.VITE_SERVER_URL}/`;
+
   const apiPath = "api/";
   const url = `${origin}${apiPath}${path}`;
   init.headers = { ...init.headers, "X-BFF-CSRF": "true" };
